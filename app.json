@@ -1,0 +1,69 @@
+{
+  "expo": {
+    "name": "Soy",
+    "owner": "limbowid",
+    "splash": {
+      "image": "assets/images/splashscreen_logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#000000"
+    },
+    "assetBundlePatterns": [
+      "assets/images/*"
+    ],
+    "orientation": "portrait",
+    "scheme": "myapp",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.unimeta.soy",
+      "runtimeVersion": {
+        "policy": "appVersion"
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "assets/images/iconSoy.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.unimeta.soy",
+      "runtimeVersion": "1.0.0"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#000000"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "applicationId": "com.unimeta.soy"
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "33e0f92c-1edb-4b62-b662-b1f73372f24d"
+      }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/33e0f92c-1edb-4b62-b662-b1f73372f24d"
+    }
+  }
+}

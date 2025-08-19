@@ -1,0 +1,1 @@
+export { Violentometer } from './ui/Violentometer';
