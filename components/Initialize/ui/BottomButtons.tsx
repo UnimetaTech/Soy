@@ -6,7 +6,7 @@
  * @module Components/BottomButtons
  */
 
-import React, { useState } from "react";
+import React, { useState, useCallback, useRef } from "react";
 import { StyleSheet, Pressable } from "react-native";
 import { Image } from 'expo-image';
 import { Layout } from '@ui-kitten/components';
@@ -30,11 +30,15 @@ type Route =
 export const BottomButtons: React.FC = () => {
   const router = useRouter();
   const { termometro, calendario, bombillo, leer, buscar } = BottomButtonImages;
-  const [imagesLoaded, setImagesLoaded] = useState<{[key: string]: boolean}>({});
+  const [imagesLoaded, setImagesLoaded] = useState<{ [key: string]: boolean }>({});
+  const imagesLoadedRef = useRef<{ [key: string]: boolean }>({});
 
-  const handleImageLoad = (imageKey: string) => {
-    setImagesLoaded(prev => ({ ...prev, [imageKey]: true }));
-  };
+  const handleImageLoad = useCallback((imageKey: string) => {
+    if (!imagesLoadedRef.current[imageKey]) {
+      imagesLoadedRef.current[imageKey] = true;
+      setImagesLoaded(prev => ({ ...prev, [imageKey]: true }));
+    }
+  }, []);
 
   /**
    * Navega a la ruta indicada y mide el tiempo de navegación.
@@ -85,13 +89,12 @@ export const BottomButtons: React.FC = () => {
         end={{ x: 0, y: 1 }}
         style={styles.squareBackground}
       >
-        <Image 
-          style={styles.image} 
+        <Image
+          style={styles.image}
           source={icon}
           contentFit="contain"
-          transition={200}
+          // transition={100}
           onLoad={() => handleImageLoad(imageKey)}
-          placeholder={!imagesLoaded[imageKey] ? icon : null}
           cachePolicy="memory-disk"
         />
       </LinearGradient>
