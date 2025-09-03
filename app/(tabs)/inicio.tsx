@@ -10,18 +10,18 @@
  * @module Screens/Inicio
  */
 
-import * as eva from "@eva-design/eva";
-import { ApplicationProvider } from "@ui-kitten/components";
+import * as eva from '@eva-design/eva';
+import { ApplicationProvider } from '@ui-kitten/components';
 import React, { useState } from "react";
 import {
   StyleSheet,
   View,
   TouchableOpacity,
   SafeAreaView,
-  ImageBackground,
   StatusBar,
   Platform,
 } from "react-native";
+import { Image } from 'expo-image';
 import { BottomButtons, Carousel, ImageSelector, ModalList } from "@/components/Initialize";
 import { FontAwesome6 } from "@expo/vector-icons";
 
@@ -31,7 +31,8 @@ import { FontAwesome6 } from "@expo/vector-icons";
  * y un botón de menú que abre un modal de navegación extendido.
  */
 export default function Inicio() {
-  const bgImage = require("@/assets/images/Banner.png");
+  const bgImage = require("@/assets/images/Banner.webp");
+  const [bgImageLoaded, setBgImageLoaded] = useState(false);
 
   // Estado del índice seleccionado del carrusel
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -46,9 +47,9 @@ export default function Inicio() {
     <ApplicationProvider {...eva} theme={eva.light}>
       {/* Configura la barra de estado en Android */}
       {Platform.OS === 'android' && (
-        <StatusBar 
-          translucent 
-          backgroundColor="transparent" 
+        <StatusBar
+          translucent
+          backgroundColor="transparent"
           barStyle="dark-content"
         />
       )}
@@ -59,7 +60,16 @@ export default function Inicio() {
 
         <SafeAreaView style={styles.safeArea}>
           {/* Sección superior con imagen de fondo y carrusel */}
-          <ImageBackground source={bgImage} style={styles.topSection} resizeMode="contain">
+          <Image
+            source={bgImage}
+            style={styles.topSection}
+            contentFit="contain"
+            transition={400}
+            onLoad={() => setBgImageLoaded(true)}
+            placeholder={!bgImageLoaded ? bgImage : null}
+            cachePolicy="memory-disk"
+            priority="high"
+          >
             <View style={styles.topButtonsContainer}>
               {/* Botón de menú que abre el modal lateral */}
               <TouchableOpacity style={styles.topButton} onPress={() => setModalVisible(true)}>
@@ -76,7 +86,7 @@ export default function Inicio() {
               setSelectedIndex={setSelectedIndex}
               shouldLoadComponent={shouldLoadComponent}
             />
-          </ImageBackground>
+          </Image>
 
           {/* Sección inferior con botones de navegación rápida */}
           <View style={styles.bottomSection}>

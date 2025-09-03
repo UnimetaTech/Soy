@@ -72,6 +72,16 @@ export const SpecialDatesList: React.FC<SpecialDatesListProps> = ({ onSelectDate
         style={{ flex: 1 }}
         contentContainerStyle={styles.listContent}
         ItemSeparatorComponent={() => <View style={{ height: 10 }} />}
+        removeClippedSubviews={true}
+        maxToRenderPerBatch={10}
+        windowSize={10}
+        getItemLayout={(data, index) => ({
+          length: 60, // altura aproximada de cada item + separador
+          offset: 70 * index, // (altura + separador) * index
+          index,
+        })}
+        initialNumToRender={8}
+        onEndReachedThreshold={0.5}
         renderItem={({ item, index }) => (
           <Animatable.View
             animation="fadeInUp"

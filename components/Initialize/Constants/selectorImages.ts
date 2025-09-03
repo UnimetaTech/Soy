@@ -8,17 +8,17 @@
 
 export const selectorImages = [
   /** Icono para estado "Good" (bueno) */
-  require("@/assets/images/listmenu/iconGood.png"),
+  require("@/assets/images/listmenu/iconGood.webp"),
 
   /** Icono para estado "Happy" (feliz) */
-  require("@/assets/images/listmenu/iconHappy.png"),
+  require("@/assets/images/listmenu/iconHappy.webp"),
 
   /** Icono para estado "Regular" (regular) */
-  require("@/assets/images/listmenu/iconRegular.png"),
+  require("@/assets/images/listmenu/iconRegular.webp"),
 
   /** Icono para estado "Sad" (triste) */
-  require("@/assets/images/listmenu/iconSad.png"),
+  require("@/assets/images/listmenu/iconSad.webp"),
 
   /** Icono para estado "Bad" (malo) */
-  require("@/assets/images/listmenu/iconBad.png"),
+  require("@/assets/images/listmenu/iconBad.webp"),
 ];

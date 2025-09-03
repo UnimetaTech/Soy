@@ -34,21 +34,38 @@ type POIListProps = {
  * @param style - Estilos adicionales para el FlatList.
  */
 export const POIList: React.FC<POIListProps> = ({ pois, onPressPOI, style }) => {
+  const getItemLayout = React.useCallback((data: any, index: number) => ({
+    length: 40, // altura aproximada de cada item (padding + texto + borde)
+    offset: 40 * index,
+    index,
+  }), []);
+
+  const keyExtractor = React.useCallback((item: POI) => item.id.toString(), []);
+
+  const renderItem = React.useCallback(({ item }: { item: POI }) => (
+    <TouchableOpacity
+      onPress={() => onPressPOI(item)}
+      style={styles.poiItem}
+    >
+      <Text style={styles.poiName}>
+        {item.tags.name || 'Sin nombre'}
+      </Text>
+    </TouchableOpacity>
+  ), [onPressPOI]);
+
   return (
     <FlatList
       data={pois}
-      keyExtractor={(item) => item.id.toString()}
+      keyExtractor={keyExtractor}
       style={[styles.poiList, style]}
-      renderItem={({ item }) => (
-        <TouchableOpacity
-          onPress={() => onPressPOI(item)}
-          style={styles.poiItem}
-        >
-          <Text style={styles.poiName}>
-            {item.tags.name || 'Sin nombre'}
-          </Text>
-        </TouchableOpacity>
-      )}
+      renderItem={renderItem}
+      removeClippedSubviews={true}
+      maxToRenderPerBatch={10}
+      windowSize={10}
+      getItemLayout={getItemLayout}
+      initialNumToRender={8}
+      onEndReachedThreshold={0.5}
+      showsVerticalScrollIndicator={false}
     />
   );
 };

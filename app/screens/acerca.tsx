@@ -6,9 +6,10 @@
  * @module Screens/SobreAppScreen
  */
 
-import React from 'react';
-import { StyleSheet, ScrollView, Image } from 'react-native';
+import React, { useState, useCallback, useMemo } from 'react';
+import { StyleSheet, ScrollView, FlatList, View, Dimensions } from 'react-native';
 import { Layout, Card, Divider, useTheme } from '@ui-kitten/components';
+import { Image } from 'expo-image';
 import Text from '@/components/ui/Text';
 import * as Animatable from 'react-native-animatable';
 import { ScreenContainer } from '@/components/ui/ScreenBack';
@@ -26,23 +27,72 @@ const contentParagraphs = [
  */
 export default function SobreAppScreen() {
   const theme = useTheme();
+  const [topImageLoaded, setTopImageLoaded] = useState(false);
+  const [gridImagesLoaded, setGridImagesLoaded] = useState<boolean[]>(new Array(4).fill(false));
 
-  const gridImages = [
-    require('@/assets/images/aboutImage3.png'),
-    require('@/assets/images/aboutImage4.png'),
-    require('@/assets/images/aboutImage5.png'),
-    require('@/assets/images/aboutImage6.png'),
-  ];
+  const gridImages = useMemo(() => [
+    require('@/assets/images/aboutImage3.webp'),
+    require('@/assets/images/aboutImage4.webp'),
+    require('@/assets/images/aboutImage5.webp'),
+    require('@/assets/images/aboutImage6.webp'),
+  ], []);
+
+  const handleGridImageLoad = useCallback((index: number) => {
+    setGridImagesLoaded(prev => {
+      const newState = [...prev];
+      newState[index] = true;
+      return newState;
+    });
+  }, []);
+
+  const renderGridItem = useCallback(({ item, index }: { item: any, index: number }) => (
+    <Animatable.View
+      animation="zoomIn"
+      delay={index * 150}
+      style={styles.gridItem}
+    >
+      <Card style={styles.gridCard} status="control">
+        <Image 
+          source={item} 
+          style={styles.gridImage} 
+          contentFit="cover"
+          transition={300}
+          onLoad={() => handleGridImageLoad(index)}
+          placeholder={!gridImagesLoaded[index] ? require('@/assets/images/aboutImage3.webp') : null}
+          cachePolicy="memory-disk"
+        />
+      </Card>
+    </Animatable.View>
+  ), [gridImagesLoaded, handleGridImageLoad]);
+
+  const getItemLayout = useCallback((data: any, index: number) => ({
+    length: 150,
+    offset: 150 * index,
+    index,
+  }), []);
+
+  const keyExtractor = useCallback((item: any, index: number) => index.toString(), []);
 
   return (
     <ScreenContainer>
-      <ScrollView contentContainerStyle={styles.container}>
+      <ScrollView 
+        contentContainerStyle={styles.container}
+        showsVerticalScrollIndicator={false}
+        removeClippedSubviews={true}
+        maxToRenderPerBatch={5}
+        windowSize={10}
+      >
         {/* Encabezado animado con título e imagen */}
         <Animatable.View animation="fadeInDown" duration={600} style={styles.header}>
           <Image
-            source={require('@/assets/images/aboutImage2.png')}
+            source={require('@/assets/images/aboutImage2.webp')}
             style={styles.topImage}
-            resizeMode="contain"
+            contentFit="contain"
+            transition={400}
+            onLoad={() => setTopImageLoaded(true)}
+            placeholder={!topImageLoaded ? require('@/assets/images/aboutImage2.webp') : null}
+            cachePolicy="memory-disk"
+            priority="high"
           />
           <Text
             category="h1"
@@ -54,20 +104,24 @@ export default function SobreAppScreen() {
           <Divider style={styles.divider} />
         </Animatable.View>
 
-        {/* Cuadrícula de imágenes animadas */}
+        {/* Cuadrícula de imágenes optimizada con FlatList */}
         <Layout style={styles.gridContainer} level="1">
-          {gridImages.map((src, idx) => (
-            <Animatable.View
-              key={idx}
-              animation="zoomIn"
-              delay={idx * 150}
-              style={styles.gridItem}
-            >
-              <Card style={styles.gridCard} status="control">
-                <Image source={src} style={styles.gridImage} resizeMode="cover" />
-              </Card>
-            </Animatable.View>
-          ))}
+          <FlatList
+            data={gridImages}
+            renderItem={renderGridItem}
+            keyExtractor={keyExtractor}
+            numColumns={2}
+            horizontal={false}
+            showsVerticalScrollIndicator={false}
+            removeClippedSubviews={true}
+            maxToRenderPerBatch={4}
+            windowSize={5}
+            getItemLayout={getItemLayout}
+            initialNumToRender={4}
+            onEndReachedThreshold={0.5}
+            scrollEnabled={false}
+            contentContainerStyle={styles.gridListContainer}
+          />
         </Layout>
 
         {/* Contenido textual con animaciones secuenciales */}
@@ -166,5 +220,8 @@ const styles = StyleSheet.create({
     color: "#F6009480",
     fontSize: 18,
     fontWeight: 'bold',
+  },
+  gridListContainer: {
+    paddingBottom: 20, // Add some padding at the bottom for the last item
   },
 });

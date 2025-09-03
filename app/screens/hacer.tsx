@@ -7,7 +7,7 @@
  */
 
 import React from "react";
-import { Layout } from "@ui-kitten/components";
+import { Layout } from '@ui-kitten/components';
 
 import { ScreenContainer } from "@/components/ui/ScreenBack";
 import Text from "@/components/ui/Text";

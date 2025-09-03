@@ -4,18 +4,20 @@
  */
 
 import { useState } from "react";
-import { StyleSheet, ScrollView, Alert, ImageBackground, View } from "react-native";
-import { Layout, Input, Button, Card } from "@ui-kitten/components";
+import { StyleSheet, ScrollView, Alert, View } from "react-native";
+import { Image } from 'expo-image';
+import { Layout, Input, Button, Card } from '@ui-kitten/components';
 import { ScreenContainer } from "@/components/ui/ScreenBack";
 import Text from "@/components/ui/Text";
 
-const bannerImage = require("@/assets/images/Banner.png");
+const bannerImage = require("@/assets/images/Banner.webp");
 
 type Experience = { name: string; email: string; message: string; date: string };
 
 export default function Cuentanos() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [experiences, setExperiences] = useState<Experience[]>([]);
+  const [bannerLoaded, setBannerLoaded] = useState(false);
 
   const handleChange = (field: keyof typeof form) => (value: string) =>
     setForm({ ...form, [field]: value });
@@ -36,8 +38,24 @@ export default function Cuentanos() {
   return (
     <Layout style={styles.container}>
       <ScreenContainer>
-        <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
-          <ImageBackground source={bannerImage} style={styles.banner} resizeMode="cover" />
+        <ScrollView
+          style={styles.scroll}
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}
+          removeClippedSubviews={true}
+          maxToRenderPerBatch={10}
+          windowSize={10}
+        >
+          <Image
+            source={bannerImage}
+            style={styles.banner}
+            contentFit="cover"
+            transition={300}
+            onLoad={() => setBannerLoaded(true)}
+            placeholder={!bannerLoaded ? bannerImage : null}
+            cachePolicy="memory-disk"
+            priority="high"
+          />
 
           <View style={styles.form}>
             <Text category="h5" style={styles.title}>¡Cuéntanos tu experiencia!</Text>

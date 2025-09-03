@@ -127,4 +127,10 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
     position: 'relative',
   },
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+  },
 });

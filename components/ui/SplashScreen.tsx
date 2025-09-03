@@ -1,25 +1,33 @@
-import React, { useEffect } from "react";
-import { SafeAreaView, ImageBackground, StyleSheet } from "react-native";
+import React, { useEffect, useState } from "react";
+import { SafeAreaView, StyleSheet } from "react-native";
+import { Image } from 'expo-image';
 
 interface CustomSplashScreenProps {
   onFinish?: (isCancelled: boolean) => void;
 }
 
-export default function CustomSplashScreen({ onFinish = (isCancelled) => {} }: CustomSplashScreenProps) {
+export default function CustomSplashScreen({ onFinish = (isCancelled) => { } }: CustomSplashScreenProps) {
+  const [imageLoaded, setImageLoaded] = useState(false);
+
   useEffect(() => {
     const timer = setTimeout(() => {
       onFinish(false);
-    },); 
+    }, 3000); // 3 segundos de splash screen
 
     return () => clearTimeout(timer);
   }, [onFinish]);
 
   return (
     <SafeAreaView style={styles.container}>
-      <ImageBackground
-        source={require("@/assets/images/splash-icon.png")}
+      <Image
+        source={require("@/assets/images/splash-icon.webp")}
         style={styles.image}
-        resizeMode="cover"
+        contentFit="cover"
+        transition={500}
+        onLoad={() => setImageLoaded(true)}
+        placeholder={!imageLoaded ? require("@/assets/images/splash-icon.webp") : null}
+        cachePolicy="memory-disk"
+        priority="high"
       />
     </SafeAreaView>
   );
@@ -30,7 +38,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#47B6FF", 
+    backgroundColor: "#47B6FF",
   },
   image: {
     width: "100%",

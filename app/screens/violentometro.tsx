@@ -8,7 +8,7 @@
 
 import React from "react";
 import { StyleSheet, View, ScrollView } from "react-native";
-import { Layout } from "@ui-kitten/components";
+import { Layout } from '@ui-kitten/components';
 
 import Header from "@/components/ui/Headersection";
 import { ScreenContainer } from "@/components/ui/ScreenBack";

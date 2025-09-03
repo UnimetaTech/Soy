@@ -5,8 +5,9 @@
  * @module Screens/Compartir
  */
 
-import React from 'react';
-import { ScrollView, View, ImageBackground, StyleSheet } from 'react-native';
+import React, { useState } from 'react';
+import { ScrollView, View, StyleSheet } from 'react-native';
+import { Image } from 'expo-image';
 import Text from '@/components/ui/Text';
 import { ScreenContainer } from '@/components/ui/ScreenBack';
 import { Entypo, FontAwesome5, MaterialIcons, Ionicons } from '@expo/vector-icons';
@@ -16,13 +17,14 @@ import { LINK_TO_SHARE } from '@/components/Share/constants/constants';
 import { ShareButton } from '@/components/Share/ui/ShareButton';
 
 // Imagen de fondo de la sección superior
-const bgImage = require('@/assets/images/Banner.png');
+const bgImage = require('@/assets/images/Banner.webp');
 
 /**
  * Pantalla `Compartir` que incluye un código QR, enlace a compartir y botones para redes sociales/mensajería.
  * Utiliza `useShareHandlers` para manejar cada tipo de interacción.
  */
 export default function Compartir() {
+  const [bgImageLoaded, setBgImageLoaded] = useState(false);
   const {
     onShareGeneric,
     onShareWhatsApp,
@@ -34,17 +36,29 @@ export default function Compartir() {
 
   return (
     <ScreenContainer>
-      <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
-        
+      <ScrollView 
+        style={styles.scroll} 
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+        removeClippedSubviews={true}
+        maxToRenderPerBatch={10}
+        windowSize={10}
+      >
+
         {/* Encabezado con imagen de fondo y código QR */}
         <View style={styles.headerContainer}>
-          <ImageBackground
+          <Image
             source={bgImage}
             style={styles.imageBackground}
-            resizeMode="cover"
+            contentFit="cover"
+            transition={400}
+            onLoad={() => setBgImageLoaded(true)}
+            placeholder={!bgImageLoaded ? bgImage : null}
+            cachePolicy="memory-disk"
+            priority="high"
           >
             <QRCodeBlock value={LINK_TO_SHARE} />
-          </ImageBackground>
+          </Image>
         </View>
 
         {/* Parte inferior con enlace y botones de compartir */}

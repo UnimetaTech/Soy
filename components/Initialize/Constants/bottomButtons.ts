@@ -8,20 +8,20 @@
 
 export const BottomButtonImages = {
   /** Ícono para la sección del termómetro de violencia */
-  termometro: require("@/assets/images/termometro.png"),
+  termometro: require("@/assets/images/termometro.webp"),
 
   /** Ícono para la sección de calendario de fechas especiales */
-  calendario: require("@/assets/images/calendario.png"),
+  calendario: require("@/assets/images/calendario.webp"),
 
   /** Ícono para la sección de consejos o bombillo de ideas */
-  bombillo: require("@/assets/images/consejos.png"),
+  bombillo: require("@/assets/images/consejos.webp"),
 
   /** Ícono para la sección de preguntas o ayuda */
-  pregunta: require("@/assets/images/pregunta.png"),
+  pregunta: require("@/assets/images/pregunta.webp"),
 
   /** Ícono para la sección de lectura o realidad virtual */
-  leer: require("@/assets/images/realidad-virtual.png"),
+  leer: require("@/assets/images/realidad-virtual.webp"),
 
   /** Ícono para la sección de búsqueda de contenidos */
-  buscar: require("@/assets/images/buscar.png"),
+  buscar: require("@/assets/images/buscar.webp"),
 };

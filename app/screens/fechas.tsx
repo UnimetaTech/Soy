@@ -8,7 +8,7 @@
 
 import React, { useEffect, useRef } from "react";
 import { StyleSheet, View } from "react-native";
-import { Layout } from "@ui-kitten/components";
+import { Layout } from '@ui-kitten/components';
 
 import CalendarView, { CalendarViewRef } from "@/components/Dates/ui/Calendar/CalendarView";
 import { SpecialDatesList } from "@/components/Dates/ui/SpecialDayList/SpecialDatesList";

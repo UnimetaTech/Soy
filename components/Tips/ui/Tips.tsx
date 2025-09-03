@@ -67,7 +67,7 @@ const ConsejosContent = (): JSX.Element => {
   return (
     <View style={styles.container}>
       <Image
-        source={require("@/assets/images/ConsejosImage.jpg")}
+        source={require("@/assets/images/ConsejosImage.webp")}
         style={styles.mainImage}
         resizeMode="cover"
       />
@@ -94,6 +94,16 @@ const ConsejosContent = (): JSX.Element => {
           [{ nativeEvent: { contentOffset: { x: scrollX } } }],
           { useNativeDriver: false }
         )}
+        removeClippedSubviews={true}
+        maxToRenderPerBatch={3}
+        windowSize={5}
+        getItemLayout={(data, index) => ({
+          length: ITEM_WIDTH + SPACING,
+          offset: (ITEM_WIDTH + SPACING) * index,
+          index,
+        })}
+        initialNumToRender={3}
+        onEndReachedThreshold={0.5}
         renderItem={({ item, index }) => {
           // Interpolación de escala para crear efecto de enfoque
           const inputRange = [

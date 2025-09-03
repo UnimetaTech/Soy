@@ -8,12 +8,12 @@
  */
 
 import { Tabs } from 'expo-router';
-import * as eva from "@eva-design/eva";
+import * as eva from '@eva-design/eva';
 import React from 'react';
 import { Platform, View } from 'react-native';
 import TabBarBackground from '@/components/ui/TabBarBackground';
 import { FontAwesome6, MaterialIcons } from '@expo/vector-icons';
-import { ApplicationProvider } from '@ui-kitten/components';
+import { ApplicationProvider } from '@ui-kitten/components/theme/application/applicationProvider.component';
 
 /**
  * Componente de layout que envuelve la navegación inferior (bottom tab bar).

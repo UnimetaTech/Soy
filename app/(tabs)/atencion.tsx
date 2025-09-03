@@ -7,20 +7,14 @@
  * @module Atencion
  */
 
-import React, { useEffect, useRef } from 'react';
-import { EmergencyItem, LocationModal } from '@/components/Atention';
+import React, { useEffect, useRef, useState } from 'react';
+import { StyleSheet, ScrollView, TouchableOpacity, Alert, Animated } from 'react-native';
+import { Image } from 'expo-image';
 import { Layout } from '@ui-kitten/components';
-import {
-  ScrollView,
-  StyleSheet,
-  Image,
-  Alert,
-  TouchableOpacity,
-  Animated,
-} from 'react-native';
-import { emergencyNumbers } from '@/components/Atention/Constants/number';
 import { useLocationModal } from '@/hooks/Atencion/useLocationModal';
 import Header from '@/components/ui/Headersection';
+import { EmergencyItem, LocationModal } from '@/components/Atention';
+import { emergencyNumbers } from '@/components/Atention/Constants/number';
 
 /**
  * Componente principal de la pantalla de atención.
@@ -29,7 +23,8 @@ import Header from '@/components/ui/Headersection';
  */
 export default function Atencion() {
   // Imagen para el botón flotante (ícono del mundo)
-  const Mundologo = require('@/assets/images/MundoLogo.png');
+  const Mundologo = require('@/assets/images/MundoLogo.webp');
+  const [logoLoaded, setLogoLoaded] = useState(false);
 
   // Animación para la entrada del botón flotante desde la derecha
   const slideAnim = useRef(new Animated.Value(-100)).current;
@@ -64,8 +59,13 @@ export default function Atencion() {
       <Header />
 
       {/* Lista de contactos de emergencia */}
-      <ScrollView style={styles.container} contentContainerStyle={{ padding: 20 }}>
-        {emergencyNumbers.map(item => (
+      <ScrollView
+        style={styles.container}
+        contentContainerStyle={{ padding: 20 }}
+        showsVerticalScrollIndicator={false}
+        removeClippedSubviews={true}
+      >
+        {emergencyNumbers.map((item: any) => (
           <EmergencyItem
             key={item.id}
             number={item.number}
@@ -78,7 +78,15 @@ export default function Atencion() {
       {/* Botón flotante animado que abre el modal de ubicación */}
       <Animated.View style={[styles.floatingButton, { right: slideAnim }]}>
         <TouchableOpacity style={styles.circularButton} onPress={open}>
-          <Image source={Mundologo} style={styles.buttonIcon} resizeMode="contain" />
+          <Image
+            source={Mundologo}
+            style={styles.buttonIcon}
+            contentFit="contain"
+            transition={300}
+            onLoad={() => setLogoLoaded(true)}
+            placeholder={!logoLoaded ? Mundologo : null}
+            cachePolicy="memory-disk"
+          />
         </TouchableOpacity>
       </Animated.View>
 

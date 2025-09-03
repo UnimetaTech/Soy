@@ -6,8 +6,9 @@
  * @module Components/TestimonioCard
  */
 
-import React from "react";
-import { StyleSheet, View, Image } from "react-native";
+import React, { useState } from "react";
+import { StyleSheet, View } from "react-native";
+import { Image } from 'expo-image';
 import Text from "@/components/ui/Text";
 
 interface Props {
@@ -33,12 +34,21 @@ const MAX_LENGTH = 100;
  * @returns {JSX.Element} Tarjeta de testimonio estilizada
  */
 const TestimonioCard = ({ image, name, description }: Props): JSX.Element => {
+  const [imageLoaded, setImageLoaded] = useState(false);
   const isLong = description.length > MAX_LENGTH;
   const shortText = description.substring(0, MAX_LENGTH).trim();
 
   return (
     <View style={styles.card}>
-      <Image source={image} style={styles.avatar} />
+      <Image 
+        source={image} 
+        style={styles.avatar}
+        contentFit="cover"
+        transition={300}
+        onLoad={() => setImageLoaded(true)}
+        placeholder={!imageLoaded ? image : null}
+        cachePolicy="memory-disk"
+      />
       <View style={styles.textContainer}>
         <Text style={styles.name}>{name}</Text>
         <Text

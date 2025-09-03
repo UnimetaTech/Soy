@@ -26,7 +26,7 @@ export interface User {
 /**
  * Avatar por defecto que se utiliza cuando no hay uno definido.
  */
-const defaultAvatar = require('@/assets/images/avatar.png');
+const defaultAvatar = require('@/assets/images/avatar.webp');
 
 /**
  * Estado inicial para el usuario.

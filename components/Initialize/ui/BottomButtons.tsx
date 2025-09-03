@@ -6,9 +6,10 @@
  * @module Components/BottomButtons
  */
 
-import React from "react";
-import { StyleSheet, Image, Pressable } from "react-native";
-import { Layout } from "@ui-kitten/components";
+import React, { useState } from "react";
+import { StyleSheet, Pressable } from "react-native";
+import { Image } from 'expo-image';
+import { Layout } from '@ui-kitten/components';
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
 
@@ -29,6 +30,11 @@ type Route =
 export const BottomButtons: React.FC = () => {
   const router = useRouter();
   const { termometro, calendario, bombillo, leer, buscar } = BottomButtonImages;
+  const [imagesLoaded, setImagesLoaded] = useState<{[key: string]: boolean}>({});
+
+  const handleImageLoad = (imageKey: string) => {
+    setImagesLoaded(prev => ({ ...prev, [imageKey]: true }));
+  };
 
   /**
    * Navega a la ruta indicada y mide el tiempo de navegación.
@@ -59,11 +65,13 @@ export const BottomButtons: React.FC = () => {
     label,
     gradientColors,
     route,
+    imageKey,
   }: {
     icon: any;
     label: string;
     gradientColors: [string, string];
     route: Route;
+    imageKey: string;
   }) => (
     <Pressable
       style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
@@ -77,7 +85,15 @@ export const BottomButtons: React.FC = () => {
         end={{ x: 0, y: 1 }}
         style={styles.squareBackground}
       >
-        <Image style={styles.image} source={icon} />
+        <Image 
+          style={styles.image} 
+          source={icon}
+          contentFit="contain"
+          transition={200}
+          onLoad={() => handleImageLoad(imageKey)}
+          placeholder={!imagesLoaded[imageKey] ? icon : null}
+          cachePolicy="memory-disk"
+        />
       </LinearGradient>
       <Text style={styles.text}>{label}</Text>
     </Pressable>
@@ -91,12 +107,14 @@ export const BottomButtons: React.FC = () => {
           label="Violentómetro"
           gradientColors={["rgba(219, 244, 78, 0.5)", "rgba(255, 27, 27, 0.5)"]}
           route="/screens/violentometro"
+          imageKey="termometro"
         />
         <NavButton
           icon={calendario}
           label="Fechas especiales"
           gradientColors={["rgba(49, 167, 251, 0.5)", "rgba(252, 90, 149, 0.5)"]}
           route="/screens/fechas"
+          imageKey="calendario"
         />
       </Layout>
 
@@ -106,12 +124,14 @@ export const BottomButtons: React.FC = () => {
           label="Consejos profesionales"
           gradientColors={["rgba(255, 216, 143, 0.5)", "rgba(181, 232, 224, 0.5)"]}
           route="/screens/consejos"
+          imageKey="bombillo"
         />
         <NavButton
           icon={buscar}
           label="Sobre la App"
           gradientColors={["rgba(221, 87, 145, 0.5)", "rgba(255, 208, 100, 0.5)"]}
           route="/screens/acerca"
+          imageKey="buscar"
         />
       </Layout>
 
@@ -121,6 +141,7 @@ export const BottomButtons: React.FC = () => {
           label="Testimonios e historias"
           gradientColors={["rgba(242, 231, 149, 0.5)", "rgba(131, 84, 218, 0.5)"]}
           route="/screens/testimonios"
+          imageKey="leer"
         />
       </Layout>
     </>

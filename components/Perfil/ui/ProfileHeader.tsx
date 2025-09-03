@@ -7,18 +7,12 @@
  * @module Components/ProfileHeader
  */
 
-import React from 'react';
-import {
-  View,
-  StyleSheet,
-  TouchableOpacity,
-  Image,
-  ImageBackground,
-} from 'react-native';
-import { Input, Button } from '@ui-kitten/components';
+import React, { useState } from 'react';
+import { View, StyleSheet, TouchableOpacity, ImageBackground } from 'react-native';
+import { Image } from 'expo-image';
+import { Button, Input, Text } from '@ui-kitten/components';
 import { MaterialIcons } from '@expo/vector-icons';
 
-import Text from '@/components/ui/Text';
 import { User } from '../hooks/useProfile';
 
 /**
@@ -44,70 +38,82 @@ export const ProfileHeader = ({
   editing: boolean;
   setTempUser: (u: User) => void;
   setEditing: (e: boolean) => void;
-}) => (
-  <View style={styles.headerWrapper}>
-    <ImageBackground
-      source={require('@/assets/images/Banner.png')}
-      style={styles.banner}
-      imageStyle={styles.bannerImage}
-    >
-      {/* Avatar con ícono de cámara */}
-      <TouchableOpacity activeOpacity={0.7} style={styles.avatarContainer}>
-        <Image source={user.avatar} style={styles.avatar} />
-        <View style={styles.overlay}>
-          <MaterialIcons name="camera-alt" size={16} color="#FFF" />
-        </View>
-      </TouchableOpacity>
+}) => {
+  const [avatarLoaded, setAvatarLoaded] = useState(false);
 
-      {/* Campo editable o nombre en modo lectura */}
-      {editing ? (
-        <Input
-          value={tempUser.name}
-          placeholder="Nombre completo"
-          placeholderTextColor="#EEE"
-          style={styles.nameInput}
-          status="control"
-          textStyle={{
-            textAlign: 'center',
-            fontSize: 20,
-            fontWeight: 'bold',
-            color: '#FFF',
-          }}
-          onChangeText={(text) =>
-            setTempUser({ ...tempUser, name: text })
-          }
-          accessoryLeft={() => (
-            <MaterialIcons
-              name="person"
-              size={20}
-              color="#FFF"
-              style={styles.iconLeft}
-            />
-          )}
-        />
-      ) : (
-        <Text category="h5" style={styles.name}>
-          {user.name}
-        </Text>
-      )}
+  return (
+    <View style={styles.headerWrapper}>
+      <ImageBackground
+        source={require('@/assets/images/Banner.webp')}
+        style={styles.banner}
+        imageStyle={styles.bannerImage}
+      >
+        {/* Avatar con ícono de cámara */}
+        <TouchableOpacity activeOpacity={0.7} style={styles.avatarContainer}>
+          <Image 
+            source={user.avatar} 
+            style={styles.avatar}
+            contentFit="cover"
+            transition={300}
+            onLoad={() => setAvatarLoaded(true)}
+            placeholder={!avatarLoaded ? user.avatar : null}
+            cachePolicy="memory-disk"
+          />
+          <View style={styles.overlay}>
+            <MaterialIcons name="camera-alt" size={16} color="#FFF" />
+          </View>
+        </TouchableOpacity>
 
-      {/* Botón para activar edición */}
-      {!editing && (
-        <Button
-          style={styles.editButton}
-          size="small"
-          accessoryLeft={() => (
-            <MaterialIcons name="edit" size={16} color="#47B6FF" />
-          )}
-          onPress={() => setEditing(true)}
-          status="control"
-        >
-          Editar Perfil
-        </Button>
-      )}
-    </ImageBackground>
-  </View>
-);
+        {/* Campo editable o nombre en modo lectura */}
+        {editing ? (
+          <Input
+            value={tempUser.name}
+            placeholder="Nombre completo"
+            placeholderTextColor="#EEE"
+            style={styles.nameInput}
+            status="control"
+            textStyle={{
+              textAlign: 'center',
+              fontSize: 20,
+              fontWeight: 'bold',
+              color: '#FFF',
+            }}
+            onChangeText={(text) =>
+              setTempUser({ ...tempUser, name: text })
+            }
+            accessoryLeft={() => (
+              <MaterialIcons
+                name="person"
+                size={20}
+                color="#FFF"
+                style={styles.iconLeft}
+              />
+            )}
+          />
+        ) : (
+          <Text category="h5" style={styles.name}>
+            {user.name}
+          </Text>
+        )}
+
+        {/* Botón para activar edición */}
+        {!editing && (
+          <Button
+            style={styles.editButton}
+            size="small"
+            accessoryLeft={() => (
+              <MaterialIcons name="edit" size={16} color="#47B6FF" />
+            )}
+            onPress={() => setEditing(true)}
+            status="control"
+          >
+            Editar Perfil
+          </Button>
+        )}
+      </ImageBackground>
+    </View>
+  );
+};
 
 /**
  * Estilos del componente `ProfileHeader`.

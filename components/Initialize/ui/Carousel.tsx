@@ -9,7 +9,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import { View, TouchableOpacity, StyleSheet, ScrollView } from "react-native";
 import Text from "@/components/ui/Text";
-import { Layout, ViewPager } from "@ui-kitten/components";
+import { Layout, ViewPager } from '@ui-kitten/components';
 import { CarouselItems } from "../Constants/carousel";
 
 interface CarouselProps {

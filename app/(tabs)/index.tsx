@@ -7,18 +7,18 @@
  * @module Screens/HomeScreen
  */
 
-import React from "react";
+import React, { useState } from "react";
 import {
   StyleSheet,
   View,
-  Image,
   ScrollView,
   SafeAreaView,
   ImageBackground,
 } from "react-native";
-import { ApplicationProvider } from "@ui-kitten/components";
+import { Image } from 'expo-image';
+import { ApplicationProvider } from '@ui-kitten/components';
 import Text from '@/components/ui/Text';
-import * as eva from "@eva-design/eva";
+import * as eva from '@eva-design/eva';
 import { ListButton } from "@/components/Menu";
 
 /**
@@ -27,15 +27,26 @@ import { ListButton } from "@/components/Menu";
  * mensajes de bienvenida y una lista de accesos (menú).
  */
 export default function HomeScreen() {
+  const [logoLoaded, setLogoLoaded] = useState(false);
+  const [bgLoaded, setBgLoaded] = useState(false);
+
   // Recursos gráficos: logo institucional y fondo decorativo del encabezado
-  const logosoy = require("@/assets/images/Logo_Soy.png");
-  const topBg = require("@/assets/images/Menu_Soy.png");
+  const logosoy = require("@/assets/images/Logo_Soy.webp");
+  const topBg = require("@/assets/images/Menu_Soy.webp");
 
   return (
     <SafeAreaView style={styles.container}>
       {/* Sección superior con imagen de fondo y texto de bienvenida */}
       <ImageBackground source={topBg} style={styles.topSection} resizeMode="cover">
-        <Image source={logosoy} style={styles.logo} />
+        <Image
+          source={logosoy}
+          style={styles.logo}
+          contentFit="contain"
+          transition={200}
+          onLoad={() => setLogoLoaded(true)}
+          placeholder={!logoLoaded ? require("@/assets/images/Logo_Soy.webp") : null}
+          cachePolicy="memory-disk"
+        />
         <Text style={styles.boldText}>Sistema de prevención</Text>
         <Text style={styles.normalText}>
           ¡Entra y disfruta de nuestra amplia gama de funciones!
@@ -45,7 +56,13 @@ export default function HomeScreen() {
       {/* Sección inferior con el menú de opciones */}
       <View style={styles.bottomSection}>
         <Text style={styles.subtitle}>MENÚ</Text>
-        <ScrollView contentContainerStyle={styles.scrollContent}>
+        <ScrollView
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}
+          removeClippedSubviews={true}
+          maxToRenderPerBatch={10}
+          windowSize={10}
+        >
           {/* Componente que renderiza botones de navegación a funcionalidades */}
           <ListButton />
         </ScrollView>

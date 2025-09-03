@@ -6,9 +6,9 @@
  * @module App/RootLayout
  */
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Platform, Alert } from "react-native";
-import { ApplicationProvider } from "@ui-kitten/components";
+import { ApplicationProvider } from "@ui-kitten/components/theme/application/applicationProvider.component";
 import { DarkTheme, DefaultTheme, ThemeProvider } from "@react-navigation/native";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
