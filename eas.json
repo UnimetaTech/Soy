@@ -12,7 +12,10 @@
       "distribution": "internal",
       "android": {
         "buildType": "apk"
-      }
+      },
+      "channel": "preview",
+      "prebuildCommand": "npx expo prebuild --clean",
+      "environment": "preview"
     },
     "production": {
       "android": {
