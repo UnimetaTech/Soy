@@ -52,9 +52,9 @@ export default function SobreAppScreen() {
       style={styles.gridItem}
     >
       <Card style={styles.gridCard} status="control">
-        <Image 
-          source={item} 
-          style={styles.gridImage} 
+        <Image
+          source={item}
+          style={styles.gridImage}
           contentFit="cover"
           transition={300}
           onLoad={() => handleGridImageLoad(index)}
@@ -75,12 +75,12 @@ export default function SobreAppScreen() {
 
   return (
     <ScreenContainer>
-      <ScrollView 
+      <ScrollView
         contentContainerStyle={styles.container}
         showsVerticalScrollIndicator={false}
         removeClippedSubviews={true}
-        maxToRenderPerBatch={5}
-        windowSize={10}
+      // maxToRenderPerBatch={5}
+      // windowSize={10}
       >
         {/* Encabezado animado con título e imagen */}
         <Animatable.View animation="fadeInDown" duration={600} style={styles.header}>

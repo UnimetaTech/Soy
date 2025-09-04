@@ -60,16 +60,18 @@ export default function Inicio() {
 
         <SafeAreaView style={styles.safeArea}>
           {/* Sección superior con imagen de fondo y carrusel */}
-          <Image
-            source={bgImage}
-            style={styles.topSection}
-            contentFit="contain"
-            transition={400}
-            onLoad={() => setBgImageLoaded(true)}
-            placeholder={!bgImageLoaded ? bgImage : null}
-            cachePolicy="memory-disk"
-            priority="high"
-          >
+          <View style={styles.topSection}>
+            <Image
+              source={bgImage}
+              style={styles.backgroundImage}
+              contentFit="contain"
+              transition={400}
+              onLoad={() => setBgImageLoaded(true)}
+              placeholder={!bgImageLoaded ? bgImage : null}
+              cachePolicy="memory-disk"
+              priority="high"
+            />
+
             <View style={styles.topButtonsContainer}>
               {/* Botón de menú que abre el modal lateral */}
               <TouchableOpacity style={styles.topButton} onPress={() => setModalVisible(true)}>
@@ -86,7 +88,7 @@ export default function Inicio() {
               setSelectedIndex={setSelectedIndex}
               shouldLoadComponent={shouldLoadComponent}
             />
-          </Image>
+          </View>
 
           {/* Sección inferior con botones de navegación rápida */}
           <View style={styles.bottomSection}>
@@ -117,6 +119,16 @@ const styles = StyleSheet.create({
     paddingTop: 25,
     justifyContent: "flex-end",
     overflow: "hidden",
+  },
+  backgroundImage: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    width: '100%',
+    height: '100%',
+    resizeMode: 'cover',
   },
   topButtonsContainer: {
     flexDirection: "row",

@@ -60,8 +60,8 @@ export default function HomeScreen() {
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
           removeClippedSubviews={true}
-          maxToRenderPerBatch={10}
-          windowSize={10}
+        // maxToRenderPerBatch={10}
+        // windowSize={10}
         >
           {/* Componente que renderiza botones de navegación a funcionalidades */}
           <ListButton />

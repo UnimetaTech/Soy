@@ -8,7 +8,7 @@
  */
 
 import React, { useEffect, useRef, useState } from 'react';
-import { StyleSheet, ScrollView, TouchableOpacity, Alert, Animated } from 'react-native';
+import { StyleSheet, ScrollView, TouchableOpacity, Alert, Animated, View } from 'react-native';
 import { Image } from 'expo-image';
 import { Layout } from '@ui-kitten/components';
 import { useLocationModal } from '@/hooks/Atencion/useLocationModal';
@@ -26,10 +26,10 @@ export default function Atencion() {
   const Mundologo = require('@/assets/images/MundoLogo.webp');
   const [logoLoaded, setLogoLoaded] = useState(false);
 
-  // Animación para la entrada del botón flotante desde la derecha
+  // // Animación para la entrada del botón flotante desde la derecha
   const slideAnim = useRef(new Animated.Value(-100)).current;
 
-  // Inicia la animación cuando el componente se monta
+  // // Inicia la animación cuando el componente se monta
   useEffect(() => {
     Animated.timing(slideAnim, {
       toValue: 20,
@@ -38,10 +38,10 @@ export default function Atencion() {
     }).start();
   }, [slideAnim]);
 
-  // Hook personalizado que maneja el estado del modal de ubicación
+  // // Hook personalizado que maneja el estado del modal de ubicación
   const { visible, location, error, open, close } = useLocationModal();
 
-  // Muestra una alerta si ocurre un error al obtener la ubicación
+  // // Muestra una alerta si ocurre un error al obtener la ubicación
   useEffect(() => {
     if (error) {
       Alert.alert(

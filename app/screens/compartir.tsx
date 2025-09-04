@@ -36,13 +36,13 @@ export default function Compartir() {
 
   return (
     <ScreenContainer>
-      <ScrollView 
-        style={styles.scroll} 
+      <ScrollView
+        style={styles.scroll}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
         removeClippedSubviews={true}
-        maxToRenderPerBatch={10}
-        windowSize={10}
+      // maxToRenderPerBatch={10}
+      // windowSize={10}
       >
 
         {/* Encabezado con imagen de fondo y código QR */}
@@ -53,12 +53,13 @@ export default function Compartir() {
             contentFit="cover"
             transition={400}
             onLoad={() => setBgImageLoaded(true)}
-            placeholder={!bgImageLoaded ? bgImage : null}
+            placeholder={!bgImageLoaded ? bgImage : undefined}
             cachePolicy="memory-disk"
             priority="high"
-          >
+          />
+          <View>
             <QRCodeBlock value={LINK_TO_SHARE} />
-          </Image>
+          </View>
         </View>
 
         {/* Parte inferior con enlace y botones de compartir */}

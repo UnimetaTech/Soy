@@ -128,7 +128,7 @@ dist
 
 # Stores VSCode versions used for testing VSCode extensions
 .vscode-test
-
+app.json
 # yarn v2
 .yarn/cache
 .yarn/unplugged

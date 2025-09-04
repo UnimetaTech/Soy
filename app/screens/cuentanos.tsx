@@ -43,8 +43,8 @@ export default function Cuentanos() {
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
           removeClippedSubviews={true}
-          maxToRenderPerBatch={10}
-          windowSize={10}
+        // maxToRenderPerBatch={10}
+        // windowSize={10}
         >
           <Image
             source={bannerImage}

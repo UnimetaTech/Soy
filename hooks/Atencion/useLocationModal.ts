@@ -6,8 +6,8 @@
  * @module Hooks/useLocationModal
  */
 
-import { useState, useRef, useCallback } from 'react';
-import * as Location from 'expo-location';
+import { useState, useCallback } from 'react';
+import { Platform } from 'react-native';
 
 /**
  * Tipo de coordenadas geográficas.
@@ -33,37 +33,44 @@ interface Coordinates {
  * @property {() => Promise<void>} open - Función para solicitar permisos y abrir el modal.
  * @property {() => void} close - Función para cerrar el modal y limpiar errores.
  */
+
 export function useLocationModal() {
-  const [visible, setVisible] = useState<boolean>(false);
+  const [visible, setVisible] = useState(false);
   const [location, setLocation] = useState<Coordinates>({ latitude: 4.60971, longitude: -74.08175 });
   const [error, setError] = useState<string | null>(null);
 
-  /**
-   * Solicita permisos de ubicación y obtiene la posición actual.
-   * Si se concede, actualiza `location` y muestra el modal.
-   * Si no, establece un mensaje de error.
-   */
   const open = useCallback(async () => {
     try {
-      const { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== 'granted') {
-        throw new Error('Permiso de ubicación denegado');
+      if (Platform.OS === 'web') {
+        if (!('geolocation' in navigator)) throw new Error('Geolocalización no soportada en este navegador.');
+        await new Promise<void>((resolve, reject) => {
+          navigator.geolocation.getCurrentPosition(
+            (pos) => {
+              setLocation({ latitude: pos.coords.latitude, longitude: pos.coords.longitude });
+              resolve();
+            },
+            (err) => reject(new Error(err?.message || 'No se pudo obtener la ubicación en web.')),
+            { enableHighAccuracy: true, timeout: 10000 }
+          );
+        });
+        setVisible(true);
+        return;
       }
-      const loc = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High });
-      setLocation({ latitude: loc.coords.latitude, longitude: loc.coords.longitude });
+      const Location = await import('expo-location');
+      console.log('Location', Location);
+      const { status } = await Location.requestForegroundPermissionsAsync();
+      if (status !== 'granted') throw new Error('Permiso de ubicación denegado');
+
+      const pos = await Location.getCurrentPositionAsync({ accuracy: 3 });
+      setLocation({ latitude: pos.coords.latitude, longitude: pos.coords.longitude });
       setVisible(true);
     } catch (e: any) {
-      setError(e.message);
+      setError(e?.message ?? 'Error de geolocalización');
     }
   }, []);
 
-  /**
-   * Cierra el modal y limpia cualquier mensaje de error.
-   */
-  const close = useCallback(() => {
-    setVisible(false);
-    setError(null);
-  }, []);
+  const close = useCallback(() => { setVisible(false); setError(null); }, []);
 
   return { visible, location, error, open, close };
 }
+

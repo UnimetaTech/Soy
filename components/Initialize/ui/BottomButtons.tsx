@@ -34,6 +34,7 @@ export const BottomButtons: React.FC = () => {
   const imagesLoadedRef = useRef<{ [key: string]: boolean }>({});
 
   const handleImageLoad = useCallback((imageKey: string) => {
+    console.log('imageKey', imageKey);
     if (!imagesLoadedRef.current[imageKey]) {
       imagesLoadedRef.current[imageKey] = true;
       setImagesLoaded(prev => ({ ...prev, [imageKey]: true }));
@@ -93,7 +94,7 @@ export const BottomButtons: React.FC = () => {
           style={styles.image}
           source={icon}
           contentFit="contain"
-          // transition={100}
+          transition={100}
           onLoad={() => handleImageLoad(imageKey)}
           cachePolicy="memory-disk"
         />
