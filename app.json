@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Soy",
-    "owner": "stevenreina",
+    "owner": "",
     "version": "1.0.0",
     "runtimeVersion": "1.0.0",
     "slug": "soy",
@@ -76,11 +76,11 @@
         "origin": false
       },
       "eas": {
-        "projectId": "a0873522-4a3e-4f38-bf99-9ce84b11e05a"
+        "projectId": ""
       }
     },
     "updates": {
-      "url": "https://u.expo.dev/a0873522-4a3e-4f38-bf99-9ce84b11e05a"
+      "url": "https://u.expo.dev/"
     }
   }
 }
