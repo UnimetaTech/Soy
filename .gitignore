@@ -119,7 +119,7 @@ dist
 
 # FuseBox cache
 .fusebox/
-
+.expo/
 # DynamoDB Local files
 .dynamodb/
 

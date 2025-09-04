@@ -5,7 +5,6 @@
     "version": "1.0.0",
     "runtimeVersion": "1.0.0",
     "slug": "soy",
-    "sdksVersion": "52.0.47",
     "platforms": [
       "ios",
       "android"
@@ -34,6 +33,7 @@
         "foregroundImage": "assets/images/iconSoy.png",
         "backgroundColor": "#ffffff"
       },
+      "runtimeVersion": "1.0.0",
       "package": "com.unimeta.soy",
       "permissions": [
         "android.permission.ACCESS_COARSE_LOCATION",
